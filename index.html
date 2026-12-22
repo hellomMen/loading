@@ -26,8 +26,8 @@ header{height:70px;flex-shrink:0;padding:0 18px;display:flex;align-items:center;
 <body><main class="app">
 <header><div class="logo">O</div><div><div class="brand">OMNEX</div><div class="tagline">Asistent personal • AI lokale</div></div><div class="head-actions"><span class="pill"><i class="dot" id="dot"></i><span id="state">Pa model aktiv</span></span><button class="iconbtn" id="newchat" title="Bisedë e re">＋</button></div></header>
 <section class="main">
-<div class="toolbar"><small id="modelinfo">Qwen 2.5 • 0.5B • ekzekutim në pajisje</small><button class="loadbtn" id="load">⚡ Aktivizo AI</button></div><div class="progress" id="progress"><span id="bar"></span></div>
-<section class="messages" id="messages"><div class="welcome" id="welcome"><div class="orb">✳</div><h1>Mendo lirshëm.<br>Fol shqip.</h1><p>OMNEX është asistenti yt eksperimental. Aktivizo modelin AI për të filluar biseda reale, pa API key.</p><div class="suggestions"><button>Ma shpjego inteligjencën artificiale</button><button>Më ndihmo të mësoj programim</button><button>Çka mundesh me bo?</button></div></div></section>
+<div class="toolbar"><small id="modelinfo">Qwen 2.5 • 0.5B • rreth 945 MB memorie GPU</small><button class="loadbtn" id="load">⚡ Aktivizo AI</button></div><div class="progress" id="progress"><span id="bar"></span></div>
+<section class="messages" id="messages"><div class="welcome" id="welcome"><div class="orb">✳</div><h1>Mendo lirshëm.<br>Fol shqip.</h1><p>Modeli AI shkarkohet një herë dhe pastaj gjeneron përgjigje në telefonin tënd — pa API key dhe pa server AI.</p><div class="suggestions"><button>Ma shpjego inteligjencën artificiale</button><button>Më ndihmo të mësoj programim</button><button>Çka mundesh me bo?</button></div></div></section>
 </section>
 <div class="composer-wrap"><div class="composer"><textarea id="input" rows="1" placeholder="Shkruaj këtu… (p.sh. qysh funksionon kjo?)"></textarea><button class="send" id="send" aria-label="Dërgo">↑</button></div><div class="foot"><span id="hint">Aktivizo modelin për përgjigje AI.</span><button id="clear">Pastro bisedën</button></div></div>
 </main>
@@ -40,12 +40,17 @@ function setState(t,ready=false){$('state').textContent=t;$('dot').classList.tog
 function add(text,role){$('welcome')?.remove();const d=document.createElement('div');d.className='msg '+(role==='user'?'user':'bot');const m=document.createElement('div');m.className='msgmeta';m.textContent=role==='user'?'TI':'OMNEX';const c=document.createElement('div');c.textContent=text;d.append(m,c);box.append(d);box.scrollTop=box.scrollHeight;return c}
 function save(){try{localStorage.setItem('omnex_chat_v2',JSON.stringify(history.slice(-30)))}catch{}}
 function restore(){try{const a=JSON.parse(localStorage.getItem('omnex_chat_v2')||'[]');if(Array.isArray(a)){history=a.slice(-30);for(const m of history)if(m.role==='user'||m.role==='assistant')add(m.content,m.role)}}catch{}}
-async function activate(){if(engine||busy)return;busy=true;loadBtn.disabled=true;loadBtn.textContent='Duke përgatitur…';$('progress').style.display='block';$('hint').textContent='Modeli po shkarkohet për herë të parë. Mbaje faqen hapur.';
-try{if(!('gpu'in navigator))throw Error('Ky shfletues nuk e mbështet WebGPU. Provo Chrome të përditësuar në një pajisje kompatibile.');
+async function activate(){if(engine||busy)return;busy=true;loadBtn.disabled=true;loadBtn.textContent='Duke përgatitur…';$('progress').style.display='block';$('bar').style.width='0%';$('hint').textContent='Po kontrolloj pajisjen dhe po përgatis modelin. Shkarkimi i parë mund të marrë disa minuta.';
+try{
+if(!window.isSecureContext)throw Error('Hape OMNEX përmes HTTPS në Chrome.');
+if(!navigator.gpu)throw Error('WebGPU nuk është aktiv në këtë shfletues. Përditëso Chrome dhe provo përsëri.');
+const adapter=await navigator.gpu.requestAdapter();
+if(!adapter)throw Error('Telefoni/shfletuesi nuk gjeti një GPU të përshtatshme për WebGPU.');
 const webllm=await import('https://esm.run/@mlc-ai/web-llm');
-engine=await webllm.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>{const v=Math.round((p.progress||0)*100);$('bar').style.width=v+'%';$('hint').textContent=p.text||'Duke shkarkuar modelin… '+v+'%';}});
-setState('AI aktive',true);loadBtn.textContent='✓ AI aktive';$('hint').textContent='Modeli është gati. Bisedat ruhen vetëm në këtë pajisje.';add('U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?','assistant');history.push({role:'assistant',content:'U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?'});save();
-}catch(e){engine=null;setState('Nuk u aktivizua');loadBtn.disabled=false;loadBtn.textContent='↻ Provo përsëri';$('hint').textContent=e.message||'Nuk u aktivizua modeli. Kontrollo internetin dhe WebGPU.';add('Nuk munda ta aktivizoj modelin në këtë shfletues. '+(e.message||'Kontrollo WebGPU dhe provo Chrome të përditësuar.'),'assistant')}
+if(typeof webllm.CreateMLCEngine!=='function')throw Error('Biblioteka AI nuk u ngarkua si duhet. Provo përsëri me internet stabil.');
+engine=await webllm.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>{const v=Math.max(0,Math.min(100,Math.round((p.progress||0)*100)));$('bar').style.width=v+'%';$('hint').textContent=(p.text||'Duke shkarkuar modelin…')+' '+v+'%';}});
+setState('AI aktive',true);loadBtn.textContent='✓ AI aktive';$('hint').textContent='AI po punon në telefonin tënd. Bisedat ruhen lokalisht; modeli u shkarkua nga interneti.';add('U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?','assistant');history.push({role:'assistant',content:'U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?'});save();
+}catch(e){engine=null;setState('Nuk u aktivizua');loadBtn.disabled=false;loadBtn.textContent='↻ Provo përsëri';$('hint').textContent=e.message||'Nuk u aktivizua modeli. Kontrollo internetin dhe WebGPU.';add('Nuk u aktivizua AI. Arsyeja: '+(e.message||'Gabim i panjohur')+'. Provo Chrome të përditësuar, internet stabil dhe hape përsëri faqen.','assistant')}
 finally{busy=false;$('progress').style.display='none'}}
 async function send(){const q=input.value.trim();if(!q||busy)return;if(!engine){add(q,'user');add('Për me dhënë përgjigje inteligjente duhet ta aktivizosh modelin me butonin “Aktivizo AI”. Nuk po shtirem sikur jam model kur nuk është ngarkuar.','assistant');input.value='';return}
 busy=true;input.value='';input.style.height='42px';add(q,'user');history.push({role:'user',content:q});const out=add('','assistant');const typing=document.createElement('span');typing.className='typing';typing.textContent='OMNEX po mendon…';box.append(typing);
