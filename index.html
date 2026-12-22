@@ -60,4 +60,9 @@ $('clear').addEventListener('click',()=>{history=[];localStorage.removeItem('omn
 $('newchat').addEventListener('click',()=>$('clear').click());
 document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;send()}));
 restore();
+// Start the local model automatically when the page opens.
+// The browser downloads the model on first use; no API key is required.
+setState('Duke u aktivizuar…');
+loadBtn.textContent='AI po aktivizohet…';
+activate();
 </script></body></html>
