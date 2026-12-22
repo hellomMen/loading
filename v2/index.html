@@ -5,33 +5,68 @@
 <meta name="theme-color" content="#080d18"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="description" content="OMNEX — asistent AI lokal, privat dhe pa API key.">
 <title>OMNEX — AI Assistant</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#15233a;--line:#263957;--blue:#398cff;--cyan:#62d5ff;--text:#edf4ff;--muted:#91a4c2;--green:#66e0ad}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#142b4d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100dvh}
-button,textarea{font:inherit}button{cursor:pointer}.app{max-width:920px;height:100dvh;min-height:520px;margin:auto;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(15,26,44,.96),rgba(8,13,24,.98));border-inline:1px solid #1b2b44}
-header{height:70px;flex-shrink:0;padding:0 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#0c1423eF}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#65caff,#1769ee 65%,#123c9b);display:grid;place-items:center;color:white;font-size:22px;font-weight:900;box-shadow:0 5px 22px #167bff45}
-.brand{font-size:18px;font-weight:850;letter-spacing:2.5px}.tagline{font-size:11px;color:var(--muted)}.head-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
-.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:11px;background:#111d30}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8998ae;margin-right:5px}.dot.ready{background:var(--green);box-shadow:0 0 10px #66e0ad}
-.iconbtn{border:1px solid var(--line);background:#142139;color:#cfe0fb;border-radius:11px;padding:8px 10px}
-.main{flex:1;min-height:0;display:flex;flex-direction:column}.toolbar{display:flex;align-items:center;gap:9px;padding:10px 16px;border-bottom:1px solid #1d2c43}.toolbar small{color:var(--muted);font-size:11px}.loadbtn{margin-left:auto;border:0;border-radius:11px;padding:9px 13px;background:linear-gradient(120deg,#2586ff,#1761d5);color:white;font-weight:750;font-size:12px}.loadbtn:disabled{opacity:.6}
-.progress{height:3px;background:#14223a;display:none}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
-.messages{flex:1;overflow:auto;padding:24px 17px 18px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
-.welcome{margin:auto;max-width:560px;text-align:center;padding:25px 12px}.orb{width:76px;height:76px;border:1px solid #398cff88;border-radius:25px;margin:0 auto 18px;display:grid;place-items:center;font-size:32px;color:#82caff;background:radial-gradient(circle,#17447a,#101a2b);box-shadow:0 0 45px #147dff20}
-.welcome h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.7px}.welcome p{color:var(--muted);margin:0 auto 20px;max-width:430px}.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.suggestions button{background:#13213a;border:1px solid #2b4265;color:#cfe2ff;border-radius:12px;padding:9px 12px;font-size:12px}
-.msg{max-width:min(84%,680px);padding:12px 15px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.user{align-self:flex-end;background:linear-gradient(135deg,#176bd5,#2057ad);border-bottom-right-radius:5px}.bot{align-self:flex-start;background:#142139;border:1px solid #2a3e5d;border-bottom-left-radius:5px}.msgmeta{font-size:10px;color:#91a8c9;margin-bottom:5px}.typing{color:#91a8c9;font-size:12px;padding:6px}
-.composer-wrap{padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0c1423}.composer{display:flex;align-items:flex-end;gap:9px;background:#142139;border:1px solid #304969;border-radius:17px;padding:8px}.composer:focus-within{border-color:#398cff;box-shadow:0 0 0 3px #398cff18}.composer textarea{resize:none;max-height:130px;min-height:42px;flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 7px;line-height:1.4}.composer textarea::placeholder{color:#8498b7}.send{height:42px;min-width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#398cff,#1763d4);color:white;font-weight:800}.foot{display:flex;justify-content:space-between;gap:8px;padding:8px 4px 0;color:#7186a7;font-size:10px}.foot button{border:0;background:none;color:#91bfff;font-size:10px;padding:0}
-@media(max-width:600px){header{height:64px;padding:0 12px}.brand{font-size:16px}.pill{font-size:10px;padding:5px 8px}.toolbar{padding:9px 11px}.messages{padding:16px 12px}.msg{max-width:91%}.welcome h1{font-size:26px}.composer-wrap{padding-inline:10px}}
+:root{color-scheme:light;--blue:#1684ee;--ink:#111318;--muted:#96999f;--line:#e6e7eb;--soft:#eaf3ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100dvh}button,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{height:100dvh;min-height:540px;width:100%;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+header{height:76px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#fff}
+.head-left,.head-right{display:flex;align-items:center;gap:24px}.iconbtn{border:0;background:transparent;color:#111;padding:5px;font-size:30px;line-height:1;display:grid;place-items:center}.iconbtn svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:none}.head-actions{display:none}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.toolbar{display:none}.progress{position:absolute;top:0;left:0;width:100%;height:3px;background:#edf3fb;z-index:4}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.messages{flex:1;min-height:0;overflow:auto;padding:12px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.welcome{margin:auto;max-width:580px;width:100%;text-align:center;padding:20px 12px 32px}
+.orb{width:min(58vw,370px);height:150px;margin:0 auto 46px;display:grid;place-items:center;color:#197de9}
+.orb svg{width:100%;height:100%;overflow:visible}
+.welcome h1{font-size:clamp(29px,6vw,46px);line-height:1.48;letter-spacing:-1.1px;font-weight:750;margin:0 auto;max-width:560px;color:#111}
+.welcome p{display:none}.suggestions{display:none}
+.msg{max-width:88%;padding:13px 16px;border-radius:20px;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#eaf3ff;color:#135aa8;border-bottom-right-radius:6px}.bot{align-self:flex-start;background:#f3f4f6;color:#17191d;border-bottom-left-radius:6px}
+.msgmeta{font-size:10px;color:#9a9da3;margin-bottom:5px}.typing{color:#92969d;font-size:12px;padding:6px}
+.composer-wrap{flex:none;padding:12px 26px calc(18px + env(safe-area-inset-bottom));background:#fff}
+.composer{min-height:365px;max-height:48dvh;border:1px solid #e2e3e7;border-radius:54px;background:#fff;box-shadow:0 2px 9px #00000008;display:flex;flex-direction:column;padding:28px 28px 18px;gap:12px}
+.composer textarea{resize:none;flex:1;min-height:150px;max-height:230px;width:100%;border:0;outline:0;background:transparent;color:#16181c;font-size:21px;line-height:1.45;padding:18px 24px}
+.composer textarea::placeholder{color:#a4a5a9}
+.composer-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.action{height:70px;border:0;border-radius:40px;background:var(--soft);color:#0874d9;padding:0 25px;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.action svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.send{width:70px;padding:0;font-size:0}.send svg{fill:#087be7;stroke:#087be7;width:30px;height:30px}
+.mode.active{background:#d9eaff;box-shadow:inset 0 0 0 1px #a9d0ff}
+.foot{display:none}#hint{display:none}
+.drawer{display:none;position:absolute;z-index:5;top:8px;left:14px;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:16px;box-shadow:0 8px 35px #0002;min-width:220px}
+.drawer.open{display:block}.drawer button{display:block;width:100%;text-align:left;border:0;background:white;padding:12px 6px;color:#222;font-size:15px}
+@media(max-width:600px){header{height:75px;padding:0 24px}.head-left,.head-right{gap:22px}.messages{padding:8px 12px 14px}.orb{height:142px;margin-bottom:48px}.welcome{padding:18px 8px 28px}.welcome h1{font-size:clamp(28px,7vw,38px)}.composer-wrap{padding:12px 26px calc(18px + env(safe-area-inset-bottom))}.composer{min-height:365px;max-height:48dvh;padding:27px 28px 18px;border-radius:54px}.composer textarea{font-size:20px;padding:18px 24px}.action{height:70px;font-size:20px;padding:0 22px}.send{width:70px;padding:0}}
+@media(max-height:750px){.composer{min-height:260px}.orb{height:110px;margin-bottom:28px}.welcome{padding-block:8px}.welcome h1{font-size:30px}}
 </style>
 </head>
 <body><main class="app">
-<header><div class="logo">O</div><div><div class="brand">OMNEX</div><div class="tagline">Asistent personal • AI lokale</div></div><div class="head-actions"><span class="pill"><i class="dot" id="dot"></i><span id="state">Pa model aktiv</span></span><button class="iconbtn" id="newchat" title="Bisedë e re">＋</button></div></header>
+<header>
+ <div class="head-left"><button class="iconbtn" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+ <div class="head-right">
+  <button class="iconbtn" id="sound" aria-label="Zëri"><svg id="soundIcon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg></button>
+  <button class="iconbtn" id="newchat" aria-label="Bisedë e re"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+ </div>
+</header>
 <section class="main">
-<div class="toolbar"><small id="modelinfo">Qwen 2.5 • 0.5B • rreth 1.0 GB memorie GPU</small><button class="loadbtn" id="load">⚡ Aktivizo AI</button></div><div class="progress" id="progress"><span id="bar"></span></div>
-<section class="messages" id="messages"><div class="welcome" id="welcome"><div class="orb">✳</div><h1>Mendo lirshëm.<br>Fol shqip.</h1><p>Model lokal 0.5B me format q4f32 për pajtueshmëri më të gjerë me GPU. Shkarkohet një herë dhe gjeneron përgjigje në pajisje — pa API key.</p><div class="suggestions"><button>Ma shpjego inteligjencën artificiale</button><button>Më ndihmo të mësoj programim</button><button>Çka mundesh me bo?</button></div></div></section>
+ <div class="toolbar"><small id="modelinfo">Qwen 2.5 • 0.5B</small><button class="loadbtn" id="load">Aktivizo AI</button></div>
+ <div class="progress" id="progress"><span id="bar"></span></div>
+ <div class="drawer" id="drawer"><div style="font-weight:700;padding:5px 6px 8px">OMNEX</div><button id="drawerStatus">AI lokale • Po përgatitet</button><button id="clear">Pastro bisedën</button><button id="activateMenu">Aktivizo AI</button></div>
+ <section class="messages" id="messages"><div class="welcome" id="welcome">
+  <div class="orb"><svg viewBox="0 0 420 170" role="img" aria-label="OMNEX"><defs><linearGradient id="infblue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#168cf4"/><stop offset="1" stop-color="#0755ce"/></linearGradient></defs><path d="M28 91 C75 12 145 15 210 85 C275 155 345 158 392 79 C345 8 275 15 210 85 C145 155 75 158 28 91Z" fill="none" stroke="url(#infblue)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 112 C106 152 155 35 222 50 C293 65 337 18 389 57" fill="none" stroke="#3e9af2" stroke-width="4" opacity=".8" stroke-linecap="round"/></svg></div>
+  <h1>Ku do të dëshiroje të<br>fillonim?</h1>
+  <p>OMNEX • Asistent personal</p><div class="suggestions"></div>
+ </div></section>
 </section>
-<div class="composer-wrap"><div class="composer"><textarea id="input" rows="1" placeholder="Shkruaj këtu… (p.sh. qysh funksionon kjo?)"></textarea><button class="send" id="send" aria-label="Dërgo">↑</button></div><div class="foot"><span id="hint">Modeli 0.5B lokal aktivizohet automatikisht. Nëse dështon, shfaqet arsyeja.</span><button id="clear">Pastro bisedën</button></div></div>
-</main>
-<script type="module">
+<div class="composer-wrap"><div class="composer">
+ <textarea id="input" rows="2" placeholder="Shkruaj një mesazh..." aria-label="Shkruaj një mesazh"></textarea>
+ <div class="composer-actions">
+  <button class="action send" id="send" aria-label="Dërgo"><svg viewBox="0 0 24 24"><path d="M3 20 21 12 3 4l3 8z"/><path d="M6 12h15"/></svg></button>
+  <button class="action mode" id="think"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>Mendo</button>
+  <button class="action" id="search"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Kërko</button>
+ </div>
+ </div><div class="foot"><span id="hint">Modeli lokal</span><button id="clearOld">Pastro bisedën</button></div>
+</div>
+</main><script type="module">
 const $=id=>document.getElementById(id);
 const box=$('messages'),input=$('input'),loadBtn=$('load');
 let engine=null,busy=false,history=[],pending=[];
@@ -49,9 +84,9 @@ if(!adapter)throw Error('Telefoni/shfletuesi nuk gjeti një GPU të përshtatshm
 const webllm=await import('https://esm.run/@mlc-ai/web-llm');
 if(typeof webllm.CreateMLCEngine!=='function')throw Error('Biblioteka AI nuk u ngarkua si duhet. Provo përsëri me internet stabil.');
 engine=await webllm.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f32_1-MLC',{initProgressCallback:p=>{const v=Math.max(0,Math.min(100,Math.round((p.progress||0)*100)));$('bar').style.width=v+'%';$('hint').textContent=(p.text||'Duke shkarkuar modelin…')+' '+v+'%';}});
-setState('AI aktive',true);loadBtn.textContent='✓ AI aktive';$('hint').textContent='AI po punon në telefonin tënd. Bisedat ruhen lokalisht; modeli u shkarkua nga interneti.';add('U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?','assistant');history.push({role:'assistant',content:'U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?'});save();
+setState('AI aktive',true);$('drawerStatus').textContent='AI lokale • Aktive';loadBtn.textContent='✓ AI aktive';$('hint').textContent='AI po punon në telefonin tënd. Bisedat ruhen lokalisht; modeli u shkarkua nga interneti.';add('U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?','assistant');history.push({role:'assistant',content:'U aktivizova! Mund të flasim shqip, edhe në dialektin e Kosovës. Çka po don me ditë?'});save();
 const queued=pending.splice(0);for(const q of queued)await generate(q);
-}catch(e){engine=null;setState('Nuk u aktivizua');loadBtn.disabled=false;loadBtn.textContent='↻ Provo përsëri';$('hint').textContent=e.message||'Nuk u aktivizua modeli. Kontrollo internetin dhe WebGPU.';add('Nuk u aktivizua AI. Arsyeja: '+(e.message||'Gabim i panjohur')+'. Provo Chrome të përditësuar, internet stabil dhe hape përsëri faqen.','assistant')}
+}catch(e){engine=null;setState('Nuk u aktivizua');$('drawerStatus').textContent='AI lokale • Gabim';loadBtn.disabled=false;loadBtn.textContent='↻ Provo përsëri';$('hint').textContent=e.message||'Nuk u aktivizua modeli. Kontrollo internetin dhe WebGPU.';add('Nuk u aktivizua AI. Arsyeja: '+(e.message||'Gabim i panjohur')+'. Provo Chrome të përditësuar, internet stabil dhe hape përsëri faqen.','assistant')}
 finally{busy=false;$('progress').style.display='none'}}
 async function generate(q){add(q,'user');history.push({role:'user',content:q});const out=add('','assistant');const typing=document.createElement('span');typing.className='typing';typing.textContent='OMNEX po mendon…';box.append(typing);
 try{const msgs=[{role:'system',content:SYSTEM},...history.slice(-12)];const stream=await engine.chat.completions.create({messages:msgs,temperature:.65,top_p:.9,max_tokens:900,stream:true});let answer='';typing.remove();for await(const part of stream){const token=part.choices?.[0]?.delta?.content||'';answer+=token;out.textContent=answer;box.scrollTop=box.scrollHeight}history.push({role:'assistant',content:answer});save();}catch(e){typing.remove();out.textContent='Pati gabim gjatë përgjigjes: '+(e.message||'provo përsëri');console.error(e)}}
@@ -59,14 +94,14 @@ async function send(){const q=input.value.trim();if(!q)return;input.value='';inp
 if(!engine){add(q,'user');pending.push(q);add('Mesazhi u ruajt. Po pres që modeli AI të përfundojë aktivizimin; do ta përpunoj automatikisht sapo të jetë gati.','assistant');if(!busy)activate();return}
 if(busy){pending.push(q);add(q,'user');add('Mesazhi u vendos në radhë dhe do të përpunohet pas përgjigjes aktuale.','assistant');return}
 busy=true;try{await generate(q);while(pending.length)await generate(pending.shift())}finally{busy=false;input.focus()}}
-loadBtn.addEventListener('click',activate);$('send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});input.addEventListener('input',()=>{input.style.height='42px';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+loadBtn.addEventListener('click',activate);$('activateMenu').addEventListener('click',()=>{ $('drawer').classList.remove('open'); activate(); });$('menu').addEventListener('click',()=> $('drawer').classList.toggle('open'));$('send').addEventListener('click',send);input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});input.addEventListener('input',()=>{input.style.height='42px';input.style.height=Math.min(input.scrollHeight,130)+'px'});
 $('clear').addEventListener('click',()=>{history=[];localStorage.removeItem('omnex_chat_v2');box.innerHTML='<div class="welcome" id="welcome"><div class="orb">✳</div><h1>Bisedë e re.</h1><p>Jam gati. Çka po mendon?</p></div>'});
-$('newchat').addEventListener('click',()=>$('clear').click());
+$('newchat').addEventListener('click',()=>$('clear').click());$('clear').addEventListener('click',()=>{$('drawer').classList.remove('open');history=[];pending=[];localStorage.removeItem('omnex_chat_v2');box.innerHTML='<div class="welcome" id="welcome"><div class="orb"><svg viewBox="0 0 420 170"><path d="M28 91 C75 12 145 15 210 85 C275 155 345 158 392 79 C345 8 275 15 210 85 C145 155 75 158 28 91Z" fill="none" stroke="#1684ee" stroke-width="13" stroke-linecap="round"/></svg></div><h1>Ku do të dëshiroje të<br>fillonim?</h1></div>'});$('think').addEventListener('click',()=>{$('think').classList.toggle('active');$('hint').textContent=$('think').classList.contains('active')?'Mënyra Mendo është aktive.':'Mënyra standarde.';});$('search').addEventListener('click',()=>{const q=input.value.trim();if(!q){input.focus();input.placeholder='Shkruaj çfarë dëshiron të kërkosh…';return;}window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');});$('sound').addEventListener('click',()=>{const muted=$('sound').dataset.muted==='1';$('sound').dataset.muted=muted?'0':'1';$('soundIcon').innerHTML=muted?'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>':'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 5 6m0-6-5 6"/>';});
 document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;send()}));
 restore();
 // Start the local model automatically when the page opens.
 // The browser downloads the model on first use; no API key is required.
-setState('Duke u aktivizuar…');
+setState('Duke u aktivizuar…');$('drawerStatus').textContent='AI lokale • Po përgatitet';
 loadBtn.textContent='AI po aktivizohet…';
 activate();
 </script></body></html>
