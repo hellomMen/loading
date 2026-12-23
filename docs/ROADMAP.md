@@ -1,32 +1,35 @@
 # OMNEX Roadmap
 
-This roadmap describes possible future work. An item is not complete until the implementation exists, is reviewed, and has been tested.
+This roadmap describes planned work. An item is not complete until the implementation exists, is reviewed, and has been tested.
 
 ## Near term
 
-- [ ] Add a clear model download size/progress and recovery guidance.
+- [ ] Connect the optional agent API to the browser UI with an explicit local/server mode selector.
+- [ ] Add authentication and rate limiting before any remote deployment.
+- [ ] Add a clear model download size/progress and recovery guide.
 - [ ] Add a user-facing diagnostic panel for WebGPU availability and browser errors.
 - [ ] Add export/import for chat history controlled by the user.
 - [ ] Add keyboard accessibility checks and screen-reader labels.
 - [ ] Test on a documented range of Android and desktop browsers.
-- [ ] Add automated static checks for HTML and JavaScript.
+- [ ] Expand automated tests to cover the API and Ollama tool-call loop.
 
-## Agent foundation (planned, not implemented)
+## Agent foundation
 
-- [ ] Define a permission model for tools and external actions.
-- [ ] Add a read-only planning mode before any action is executed.
-- [ ] Require explicit confirmation for file changes, network requests, or other consequential actions.
-- [ ] Add a small, auditable tool registry with strict input validation.
-- [ ] Log tool actions locally in a transparent activity panel.
-- [ ] Add tests for denied permissions, malformed inputs, and interrupted actions.
+- [x] Add a small, allow-listed tool registry.
+- [x] Restrict initial tools to read-only arithmetic, server status, and UTC time.
+- [x] Bound the number of tool-call rounds.
+- [ ] Add explicit per-request user consent for future tools with side effects.
+- [ ] Add local audit history for tool calls.
+- [ ] Add tests for malformed model tool calls and interrupted requests.
 
 ## Longer term
 
-- [ ] Evaluate optional larger models for devices with sufficient memory.
+- [ ] Evaluate optional larger models for servers with sufficient memory.
 - [ ] Improve model selection and graceful fallback for devices without WebGPU.
 - [ ] Publish reproducible performance measurements from real devices.
 - [ ] Document dependency and model update procedures.
+- [ ] Complete an independent security review before production use.
 
 ## Project status
 
-The current release is an early-stage local chat prototype. No autonomous agent, remote hosting service, uptime guarantee, or production security certification is claimed.
+OMNEX is experimental software. The browser chat and optional agent API are separate components. The project does not claim production readiness, a hosted uptime guarantee, or security certification.
