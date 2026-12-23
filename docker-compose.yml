@@ -1,0 +1,25 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: omnex-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # Keep Ollama private to the Docker network; do not publish port 11434 publicly.
+
+  agent:
+    build:
+      context: ./backend
+    container_name: omnex-agent
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      MAX_AGENT_STEPS: ${MAX_AGENT_STEPS:-4}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
