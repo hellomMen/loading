@@ -1,74 +1,102 @@
-# OMNEX — Local AI Assistant
+# OMNEX — Local AI Assistant & Agent
 
-OMNEX is an experimental, browser-based AI assistant focused on accessible Albanian-language conversations, including the Kosovo dialect. Its goal is to make a small language model usable directly on a user's device, without requiring an application API key or sending chat messages to a hosted inference API.
+OMNEX is an experimental, Albanian-first AI project with two parts:
 
-> **Project status:** early-stage community project. The current implementation is a local-model chat prototype, not a production-ready autonomous agent.
+1. A browser-based local chat assistant that runs a compact language model through WebLLM and WebGPU.
+2. An optional server-side agent API backed by a locally hosted Ollama model, with a deliberately small set of read-only tools.
 
-## Highlights
+The project focuses on accessible Albanian-language conversations, including Kosovo Albanian, and on making local AI understandable and self-hostable.
 
-- **Local inference in the browser** using WebLLM and WebGPU.
-- **Albanian-first instructions** with support for natural Kosovo Albanian phrasing.
-- **No application API key** is required for the local model.
-- **Conversation history** is stored in the browser's local storage.
-- **Responsive interface** designed for mobile and desktop screens.
-- **Progress feedback** while the model is being downloaded and initialized.
+> **Project status:** early-stage experimental software. The browser chat and optional agent API are separate components. The agent API is not yet connected to the browser interface and has not been independently security audited.
 
-## Current implementation
+## Features
 
-The main application is a static web page:
+### Browser assistant
 
-- `index.html` — primary OMNEX application.
+- Local inference in the browser using WebLLM and WebGPU.
+- Albanian-first system instructions, including Kosovo dialect phrasing.
+- No application API key for the local browser model.
+- Conversation history stored in browser local storage.
+- Responsive interface for mobile and desktop.
+- Model initialization progress and basic error handling.
+
+### Optional agent API
+
+- FastAPI service backed by a local Ollama model.
+- Allow-listed read-only tools: arithmetic, server resource status, and UTC time.
+- Bounded agent tool-call loop.
+- No shell execution, arbitrary file access, arbitrary network browsing, or write tools.
+- Docker Compose setup for self-hosting.
+
+## Repository structure
+
+- `index.html` — primary browser assistant.
 - `v2/index.html` — alternate/versioned interface.
+- `backend/app/main.py` — optional agent API.
+- `backend/app/tools.py` — safe, read-only tool implementations.
+- `backend/tests/` — unit tests for tool restrictions.
+- `docker-compose.yml` — local Ollama and agent services.
+- `docs/` — architecture and roadmap.
 
-The current page initializes `Qwen2.5-0.5B-Instruct-q4f32_1-MLC` through the `@mlc-ai/web-llm` package and runs inference with WebGPU when the browser and device support it.
+## Browser assistant: run locally
 
-### Important limitations
-
-- A compatible browser with WebGPU support is required.
-- The first launch downloads model files and can use substantial bandwidth and device storage.
-- Performance depends on the user's GPU, memory, browser, and device temperature.
-- The current implementation is a chat assistant. Tool execution, external actions, persistent cloud memory, and autonomous agent workflows are **not implemented**.
-- Browser local storage is device/browser-specific and can be cleared by the user.
-- OMNEX does not provide a hosted model endpoint or a 24/7 server.
-
-## Run locally
-
-1. Clone this repository:
+1. Clone the repository:
    ```bash
    git clone https://github.com/hellomMen/loading.git
    cd loading
    ```
-2. Serve the directory over localhost. For example, with Python:
+2. Serve the directory:
    ```bash
    python3 -m http.server 8000
    ```
 3. Open `http://localhost:8000` in a WebGPU-compatible browser.
-4. Select **Aktivizo AI** and wait for the model initialization to complete.
+4. Select **Aktivizo AI** and wait for the model initialization.
 
-For deployment, serve the static files over HTTPS. WebGPU and browser security requirements may prevent the app from working when opened directly as a local `file://` URL.
+For deployment, serve the static files over HTTPS. WebGPU and browser security requirements may prevent the app from working from a `file://` URL.
+
+The current browser page initializes `Qwen2.5-0.5B-Instruct-q4f32_1-MLC` through `@mlc-ai/web-llm`. The first launch downloads model files and can use substantial bandwidth and device storage.
+
+## Optional agent API
+
+The agent service uses a separate Ollama model and is not currently wired into the browser UI.
+
+From the repository root:
+
+```bash
+docker compose up -d --build
+docker exec -it omnex-ollama ollama pull qwen2.5:7b
+curl http://127.0.0.1:8000/health
+```
+
+API documentation is available at `http://127.0.0.1:8000/docs` on the host. The API is bound to localhost by default. Read [backend/README.md](backend/README.md) before exposing it on a network.
+
+A 7B model can require substantial memory; a 16 GB RAM server is a more practical target than a 1–2 GB VPS, but actual performance depends on model quantization and CPU resources.
 
 ## Technology
 
-- HTML, CSS, JavaScript (ES modules)
-- [WebLLM](https://github.com/mlc-ai/web-llm)
+- HTML, CSS, JavaScript modules
+- [WebLLM](https://github.com/mlc-ai/web-llm) and WebGPU
 - [Qwen2.5](https://huggingface.co/Qwen)
-- WebGPU
+- Python, FastAPI, Pydantic, HTTPX, psutil
+- [Ollama](https://ollama.com/)
 
-Model weights and third-party packages are provided by their respective publishers and remain subject to their own licenses and terms. The MIT license in this repository applies to OMNEX project code, not to third-party model weights or dependencies.
+Third-party packages and model assets retain their own licenses and terms. The MIT license in this repository applies to OMNEX project code, not to third-party model weights or dependencies.
+
+## Privacy and security
+
+The browser assistant's intended inference path is local after model assets are downloaded, but initial downloads and JavaScript package imports require network access. The optional agent API sends prompts to the Ollama service configured by the operator. Review the source code and network configuration before using sensitive information.
+
+The agent API exposes only a small read-only tool allow-list. It is experimental, has no built-in user authentication, and must not be exposed publicly without an HTTPS reverse proxy, authentication, rate limiting, and monitoring. It is not intended for safety-critical use.
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Useful contributions include bug reports from real devices, accessibility improvements, documentation, performance measurements, and carefully scoped code changes.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Useful contributions include real-device testing, Albanian language improvements, accessibility, performance, documentation, and security reviews.
 
-Please do not submit fabricated benchmark results, fake usage claims, or commits that only exist to inflate activity.
+Please do not submit fabricated benchmarks, fake usage claims, or commits that only exist to inflate activity.
 
 ## Roadmap
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned work. Roadmap items are proposals until implemented and tested.
-
-## Privacy
-
-The current local inference design is intended to keep prompt processing on the user's device after model files have been downloaded. The initial model download and external JavaScript package import require network access. Review the source code and browser network activity before using OMNEX with sensitive information. Do not assume that every future feature will remain local unless it is explicitly documented and verified.
+See [docs/ROADMAP.md](docs/ROADMAP.md). Roadmap items are proposals until implemented and tested.
 
 ## License
 
